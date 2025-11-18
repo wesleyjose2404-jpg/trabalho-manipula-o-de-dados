@@ -1,0 +1,243 @@
+
+
+---
+
+# 📂 **Estrutura do Repositório**
+
+```
+sql-projeto-final/
+│
+├── README.md
+├── create_tables.sql
+├── insert_data.sql
+├── selects.sql
+├── updates_deletes.sql
+└── exemplo-ambiente.md
+```
+
+---
+
+# 📝 **README.md (Completo e Profissional)**
+
+A seguir está o arquivo **completo**, pronto para copiar no seu repositório:
+
+---
+
+## 📘 Projeto SQL — Scripts, Consultas e Manipulação de Dados
+
+Este repositório contém um conjunto de scripts SQL destinados à criação e manipulação de um banco de dados relacional. Inclui scripts de criação de tabelas, inserção de dados, consultas, atualizações e exclusões.
+
+---
+
+## 🛠️ **Tecnologias**
+
+* MySQL 8+ ou PostgreSQL 14+
+* Workbench, DBeaver ou PGAdmin
+
+---
+
+## 📌 **Arquivos do Repositório**
+
+### **1. create_tables.sql**
+
+Contém a estrutura do banco de dados, incluindo:
+
+* Tabelas
+* Chaves primárias e estrangeiras
+* Tipos de dados
+
+---
+
+### **2. insert_data.sql**
+
+Inclui comandos **INSERT** para popular as tabelas principais.
+
+---
+
+### **3. selects.sql**
+
+Contém entre 2 e 5 consultas SELECT utilizando:
+
+* `WHERE`
+* `ORDER BY`
+* `LIMIT`
+* `JOIN`
+
+---
+
+### **4. updates_deletes.sql**
+
+Inclui:
+
+* Pelo menos **3 comandos UPDATE**
+* Pelo menos **3 comandos DELETE**
+  todos com condições específicas.
+
+---
+
+## ▶️ **Como executar**
+
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/SEU-USUARIO/sql-projeto-final
+   cd sql-projeto-final
+   ```
+
+2. Execute os scripts na seguinte ordem:
+
+   **(1) Criar tabelas**
+
+   ```sql
+   SOURCE create_tables.sql;
+   ```
+
+   **(2) Inserir dados**
+
+   ```sql
+   SOURCE insert_data.sql;
+   ```
+
+   **(3) Executar consultas**
+
+   ```sql
+   SOURCE selects.sql;
+   ```
+
+   **(4) Atualizar e remover registros**
+
+   ```sql
+   SOURCE updates_deletes.sql;
+   ```
+
+---
+
+# 📂 **A seguir estão TODOS os scripts solicitados**
+
+---
+
+# 🗂️ create_tables.sql
+
+```sql
+CREATE TABLE clientes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100),
+    email VARCHAR(120) UNIQUE,
+    cidade VARCHAR(80)
+);
+
+CREATE TABLE produtos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(120),
+    preco DECIMAL(10,2)
+);
+
+CREATE TABLE pedidos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT,
+    data_pedido DATE,
+    FOREIGN KEY (id_cliente) REFERENCES clientes(id)
+);
+
+CREATE TABLE itens_pedido (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_pedido INT,
+    id_produto INT,
+    quantidade INT,
+    FOREIGN KEY (id_pedido) REFERENCES pedidos(id),
+    FOREIGN KEY (id_produto) REFERENCES produtos(id)
+);
+```
+
+---
+
+# 🗂️ insert_data.sql
+
+```sql
+INSERT INTO clientes (nome, email, cidade) VALUES
+('Ana Souza', 'ana@email.com', 'São Paulo'),
+('Carlos Lima', 'carlos@email.com', 'Rio de Janeiro'),
+('Beatriz Rocha', 'bia@email.com', 'Curitiba');
+
+INSERT INTO produtos (nome, preco) VALUES
+('Notebook', 3500.00),
+('Mouse Gamer', 150.00),
+('Monitor 24"', 899.90);
+
+INSERT INTO pedidos (id_cliente, data_pedido) VALUES
+(1, '2025-01-10'),
+(1, '2025-01-12'),
+(2, '2025-01-15');
+
+INSERT INTO itens_pedido (id_pedido, id_produto, quantidade) VALUES
+(1, 1, 1),
+(1, 2, 2),
+(2, 3, 1),
+(3, 2, 1);
+```
+
+---
+
+# 🗂️ selects.sql
+
+```sql
+-- 1. Clientes ordenados alfabeticamente
+SELECT * FROM clientes
+ORDER BY nome ASC;
+
+-- 2. Produtos com preço maior que 500
+SELECT * FROM produtos
+WHERE preco > 500
+ORDER BY preco DESC;
+
+-- 3. Pedidos com dados do cliente
+SELECT p.id, c.nome, p.data_pedido
+FROM pedidos p
+JOIN clientes c ON p.id_cliente = c.id;
+
+-- 4. Itens do pedido com nome do produto
+SELECT i.id_pedido, pr.nome, i.quantidade
+FROM itens_pedido i
+JOIN produtos pr ON i.id_produto = pr.id
+LIMIT 10;
+
+-- 5. Total gasto por cliente
+SELECT c.nome, SUM(pr.preco * i.quantidade) AS total_gasto
+FROM clientes c
+JOIN pedidos p ON c.id = p.id_cliente
+JOIN itens_pedido i ON p.id = i.id_pedido
+JOIN produtos pr ON i.id_produto = pr.id
+GROUP BY c.nome;
+```
+
+---
+
+# 🗂️ updates_deletes.sql
+
+```sql
+-- UPDATEs
+UPDATE clientes
+SET cidade = 'Florianópolis'
+WHERE id = 3;
+
+UPDATE produtos
+SET preco = preco * 1.10
+WHERE id = 1;
+
+UPDATE pedidos
+SET data_pedido = '2025-02-01'
+WHERE id = 2;
+
+-- DELETEs
+DELETE FROM itens_pedido
+WHERE id = 4;
+
+DELETE FROM pedidos
+WHERE id = 3;
+
+DELETE FROM clientes
+WHERE id = 3;
+```
+
+---
+
